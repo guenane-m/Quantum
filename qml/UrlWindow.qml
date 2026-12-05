@@ -3,6 +3,7 @@ import QtQuick 2.15
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Dialogs
+import QtQml
 import Quantum
 import "components"
 import "js/Helper.js" as Helper
@@ -351,6 +352,8 @@ Window {
 
     function openAnimated() {
         root.resetForm()
+        if (Helper.looksLikeUrl(backend.getClipboardText()))
+            downloadUrl = backend.getClipboardText()
         show()
         raise()
         requestActivate()

@@ -748,6 +748,12 @@ void Backend::setTheme(const QString &path)
     m_themeManager->load(path);             // Load the passed appearance configuration path.
 }
 
+QString Backend::getClipboardText()
+{
+    return QGuiApplication::clipboard()     // Get the clipboard text and return it.
+                            ->text();
+}
+
 Backend::~Backend()
 {
     m_settingsManager->save();              // Save the settings before backend is destroyed.

@@ -24,6 +24,7 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QElapsedTimer>
+#include <QClipboard>
 
 class Backend : public QObject
 {
@@ -60,6 +61,7 @@ public:
     Q_INVOKABLE void setHeadReqCompleted(bool val);
     Q_INVOKABLE void setSavePath(const QString &path);
     Q_INVOKABLE void setTheme(const QString &path);
+    Q_INVOKABLE QString getClipboardText();
 
     DownloadCategory detectCategory(const QString &filename);
 
