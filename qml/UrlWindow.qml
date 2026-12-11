@@ -251,9 +251,9 @@ Window {
                             buttonHeight: 32
                             buttonWidth: 130
 
-                            model: Helper.getThreadSelectionModel(backend.fileSize)
-                            currentIndex: model.length > 2 ? model.indexOf("8") : model.length - 1
+                            currentIndex: model.length > 3 ? model.indexOf("8") : model.length - 1
 
+                            model: backend.headReqCompleted ? Helper.getThreadSelectionModel(backend.fileSize) : [ "1" ]
                             Layout.alignment: Qt.AlignBottom
 
                             dropdownEnabled: backend.headReqCompleted

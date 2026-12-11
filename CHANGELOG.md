@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Fixed downloads sized 50-100Mb not downloading and staying at 0%.
+
+## [v1.6.4] 05-12-2026
+
 ### Added
 - Added empty state page when no download cards are listed in the main page.
+- Added pasting download link automatically from clipboard if its valid.
 
 ### Changed
 - Hid the app main window on startup, so it is minimized to taskbar by default.
