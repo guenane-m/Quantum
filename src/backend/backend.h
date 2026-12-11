@@ -55,6 +55,7 @@ public:
     Q_INVOKABLE void pauseAll();
     Q_INVOKABLE void resumeAll();
     Q_INVOKABLE void removeCompleted();
+    Q_INVOKABLE void quit();
     Q_INVOKABLE QRect availableScreenGeometry() const;
     Q_INVOKABLE QString coloredSvg(const QString &path, const QString &color);
     Q_INVOKABLE void setCategory(int category);

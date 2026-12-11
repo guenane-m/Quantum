@@ -169,7 +169,7 @@ ApplicationWindow
             MenuItem {
                 text: "Quit"
 
-                onTriggered: Qt.quit()
+                onTriggered: backend.quit()
             }
         }
     }

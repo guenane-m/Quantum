@@ -598,6 +598,25 @@ void Backend::removeCompleted()
     }
 }
 
+void Backend::quit()
+{
+    if (activeCount() > 0)
+    {
+        QMessageBox::StandardButton reply           // Create the quit confirm warning and catch the reply.
+            = QMessageBox::warning(                 // Populate the warning parameters.
+                nullptr,
+                "Confirm quit",
+                "Downloads are still running.\n"
+                "Do you want to quit?",
+                QMessageBox::Yes | QMessageBox::No);
+
+        if (reply == QMessageBox::No)
+            return;
+    }
+
+    QCoreApplication::quit();
+}
+
 QRect Backend::availableScreenGeometry() const
 {
     QScreen *screen = QGuiApplication::primaryScreen();

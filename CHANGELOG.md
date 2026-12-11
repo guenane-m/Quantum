@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Added confirm on quit when trying to close the app while downloads are running.
+
 ### Fixed
 - Fixed downloads sized 50-100Mb not downloading and staying at 0%.
 
