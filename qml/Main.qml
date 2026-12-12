@@ -238,7 +238,7 @@ ApplicationWindow
                 }
 
                 Text {
-                    text: "v1.6.4";
+                    text: "v1.6.5";
                     font.family: appFont.name
                     font.pixelSize: 13
                     color: Appearance.chromeVersionText
