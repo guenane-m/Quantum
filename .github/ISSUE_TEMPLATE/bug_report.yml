@@ -36,7 +36,7 @@ body:
       description: Provide the specific URL or type of site where the issue occurs.
       placeholder: https://example.com/files/sample.pdf
     validations:
-      required: true
+      required: false
 
   - type: input
     id: extension-version
@@ -45,7 +45,7 @@ body:
       description: Found in chrome://extensions or manifest.json
       placeholder: "1.2.3"
     validations:
-      required: true
+      required: false
 
   - type: input
     id: chrome-version
