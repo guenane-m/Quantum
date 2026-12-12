@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Hid the app main window on startup, so it is minimized to taskbar by default.
 
-## [v1.16.3] 12-10-2026
+## [v1.6.3] 12-10-2026
 
 ### Added
 - $\color{green}{\textsf{Chrome Web Integration}}$ :
