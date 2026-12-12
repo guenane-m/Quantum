@@ -167,6 +167,16 @@ ApplicationWindow
             MenuSeparator {}
 
             MenuItem {
+                text: "Add new download"
+
+                onTriggered: {
+                    newDownload()
+                }
+            }
+
+            MenuSeparator {}
+
+            MenuItem {
                 text: "Quit"
 
                 onTriggered: backend.quit()
@@ -298,14 +308,18 @@ ApplicationWindow
                 anchors.fill: parent
 
                 onNewDownloadRequested: {
-                    if(!urlWindow.visible)
-                        urlWindow.openAnimated()
-
-                    urlWindow.raise()
-                    urlWindow.requestActivate()
+                    newDownload()
                 }
             }
         }
+    }
+
+    function newDownload() {
+        if(!urlWindow.visible)
+            urlWindow.openAnimated()
+
+        urlWindow.raise()
+        urlWindow.requestActivate()
     }
 
     function openAnimated() {
