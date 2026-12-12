@@ -49,6 +49,26 @@ Item {
                 }
 
                 SettingRow {
+                    title: "Default number of download connections"
+
+                    DropDown {
+                        buttonHeight: 32
+                        buttonWidth: 130
+
+                        dropdownEnabled: true
+
+                        model: [ "1", "2", "4", "8", "16", "32" ]
+                        currentIndex: model.indexOf(backend.defConnections)
+
+                        onActivated: (index) => {
+                            currentIndex = index
+
+                            backend.defConnections = currentText
+                        }
+                    }
+                }
+
+                SettingRow {
                     title: "Clear database"
 
                     UiButton {

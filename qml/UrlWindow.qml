@@ -251,7 +251,7 @@ Window {
                             buttonHeight: 32
                             buttonWidth: 130
 
-                            currentIndex: model.length > 3 ? model.indexOf("8") : model.length - 1
+                            currentIndex: model.length > 3 ? model.indexOf(backend.defConnections) : model.length - 1
 
                             model: backend.headReqCompleted ? Helper.getThreadSelectionModel(backend.fileSize) : [ "1" ]
                             Layout.alignment: Qt.AlignBottom

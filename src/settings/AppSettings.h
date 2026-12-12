@@ -9,6 +9,7 @@ struct DownloadSettings
     QString SavePath =
         QStandardPaths::writableLocation
             (QStandardPaths::DownloadLocation);
+    QString DefConnections = "8";
 };
 
 #endif // APPSETTINGS_H

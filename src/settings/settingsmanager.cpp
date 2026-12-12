@@ -24,6 +24,10 @@ void SettingsManager::load()
     if (download["savePath"])               // Check if savePath is available and load it.
         m_downloadSettings.SavePath =
             QString::fromStdString(download["savePath"].as<std::string>());
+
+    if (download["defConnections"])
+        m_downloadSettings.DefConnections = // Check if defConnections is available and load it.
+            QString::fromStdString(download["defConnections"].as<std::string>());
 }
 
 void SettingsManager::save()
@@ -32,6 +36,9 @@ void SettingsManager::save()
     YAML::Node download;
     download["savePath"] = m_downloadSettings.SavePath
                             .toStdString();
+
+    download["defConnections"] = m_downloadSettings.DefConnections
+                                     .toStdString();
 
     // Assign each category to the settings root:
     m_root["DownloadSettings"] = download;

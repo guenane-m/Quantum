@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added confirm on quit when trying to close the app while downloads are running.
 - Added "Add new download" option in the tray icon menu.
 - Added "Options" button in the tray icon.
+- Added default download connections selection in the settings.
 
 ### Fixed
 - Fixed downloads sized 50-100Mb not downloading and staying at 0%.

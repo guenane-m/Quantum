@@ -761,6 +761,20 @@ void Backend::setSavePath(const QString &path)
     emit settingsChanged();
 }
 
+QString Backend::defConnections() const
+{
+    return m_settingsManager
+        ->m_downloadSettings.DefConnections;
+}
+
+void Backend::setDefConnections(const QString &def)
+{
+    m_settingsManager->m_downloadSettings
+        .DefConnections = def;
+
+    emit settingsChanged();
+}
+
 void Backend::setTheme(const QString &path)
 {
     m_themeManager->load(path);             // Load the passed appearance configuration path.

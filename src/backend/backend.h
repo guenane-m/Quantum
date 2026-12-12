@@ -39,6 +39,7 @@ class Backend : public QObject
     Q_PROPERTY(int activeCount READ activeCount NOTIFY countChanged FINAL)
     Q_PROPERTY(bool headReqCompleted READ headReqCompleted WRITE setHeadReqCompleted NOTIFY headReqCompletedChanged FINAL)
     Q_PROPERTY(QString savePath READ savePath WRITE setSavePath NOTIFY settingsChanged FINAL)
+    Q_PROPERTY(QString defConnections READ defConnections WRITE setDefConnections NOTIFY settingsChanged FINAL)
 
 public:
     explicit Backend(SettingsManager *settingsManager, ThemeManager *themeManager, QObject *parent = nullptr);
@@ -61,6 +62,7 @@ public:
     Q_INVOKABLE void setCategory(int category);
     Q_INVOKABLE void setHeadReqCompleted(bool val);
     Q_INVOKABLE void setSavePath(const QString &path);
+    Q_INVOKABLE void setDefConnections(const QString &def);
     Q_INVOKABLE void setTheme(const QString &path);
     Q_INVOKABLE QString getClipboardText();
 
@@ -76,6 +78,7 @@ public:
     int activeCount() const;
     bool headReqCompleted() const;
     QString savePath() const;
+    QString defConnections() const;
     int rowForId(const QString &id) const;
 
     // Destructor:
