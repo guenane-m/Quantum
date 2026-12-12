@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Fixed downloads sized 50-100Mb not downloading and staying at 0%.
+- Fixed remove completed button deleting all types of downloads.
 
 ## [v1.6.4] 05-12-2026
 

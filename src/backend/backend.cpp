@@ -590,8 +590,7 @@ void Backend::removeCompleted()
 {
     for (downloadInformations info : m_downloads)   // Loop through the downloads.
     {
-        if (info.status != "Paused"                 // Check if the download is completed.
-            || info.status != "Downloading")
+        if (info.status == "Completed")
         {
             removeDownload(info.ID);                // Remove the download.
         }
