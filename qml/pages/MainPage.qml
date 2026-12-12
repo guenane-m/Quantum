@@ -8,6 +8,7 @@ Item {
 
     property color fillColor: Appearance.background
     property color borderColor: Appearance.surface
+    property int currentPage: 0             // 0 for the downloads page, 1 for the settings page.
     property int currentCategory: 0
 
     signal newDownloadRequested()
@@ -151,7 +152,7 @@ Item {
 
                         isSelected: root.currentCategory == 0
                         onClicked: {
-                            pageLoader.sourceComponent = downloadsPage
+                            root.currentPage = 0
                             root.currentCategory = 0
                             backend.setCategory(0)
                         }
@@ -165,7 +166,7 @@ Item {
 
                         isSelected: root.currentCategory == 1
                         onClicked: {
-                            pageLoader.sourceComponent = downloadsPage
+                            root.currentPage = 0
                             root.currentCategory = 1
                             backend.setCategory(1)
                         }
@@ -179,7 +180,7 @@ Item {
 
                         isSelected: root.currentCategory == 2
                         onClicked: {
-                            pageLoader.sourceComponent = downloadsPage
+                            root.currentPage = 0
                             root.currentCategory = 2
                             backend.setCategory(2)
                         }
@@ -193,7 +194,7 @@ Item {
 
                         isSelected: root.currentCategory == 3
                         onClicked: {
-                            pageLoader.sourceComponent = downloadsPage
+                            root.currentPage = 0
                             root.currentCategory = 3
                             backend.setCategory(3)
                         }
@@ -207,7 +208,7 @@ Item {
 
                         isSelected: root.currentCategory == 4
                         onClicked: {
-                            pageLoader.sourceComponent = downloadsPage
+                            root.currentPage = 0
                             root.currentCategory = 4
                             backend.setCategory(4)
                         }
@@ -221,7 +222,7 @@ Item {
 
                         isSelected: root.currentCategory == 5
                         onClicked: {
-                            pageLoader.sourceComponent = downloadsPage
+                            root.currentPage = 0
                             root.currentCategory = 5
                             backend.setCategory(5)
                         }
@@ -262,7 +263,7 @@ Item {
                     buttonIcon: "qrc:/qml/assets/icons/setting.svg"
 
                     onClicked: {
-                        pageLoader.sourceComponent = settingsPage
+                        root.currentPage = 1
                         root.currentCategory = -1
                     }
                 }
@@ -275,7 +276,12 @@ Item {
             Layout.fillHeight: true
             Layout.fillWidth: true
 
-            sourceComponent: downloadsPage
+            sourceComponent: {
+                if (currentPage === 1)
+                    return settingsPage
+                else
+                    return downloadsPage        // Set the downloads page as the default for invalid indexes.
+            }
         }
 
         Component {

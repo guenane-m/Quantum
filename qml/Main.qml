@@ -177,6 +177,17 @@ ApplicationWindow
             MenuSeparator {}
 
             MenuItem {
+                text: "Options"
+
+                onTriggered: {
+                    mainPage.currentPage = 1        // Select the settings page first,
+                    root.openAnimated()             // then open the app.
+                }
+            }
+
+            MenuSeparator {}
+
+            MenuItem {
                 text: "Quit"
 
                 onTriggered: backend.quit()
@@ -305,6 +316,7 @@ ApplicationWindow
             }
 
             MainPage {
+                id: mainPage
                 anchors.fill: parent
 
                 onNewDownloadRequested: {
