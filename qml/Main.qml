@@ -126,9 +126,9 @@ ApplicationWindow
         target: backend
 
         function onUrlRecieved(recUrl) {
-            urlWindow.downloadUrl = recUrl
             if (!urlWindow.visible)
                 urlWindow.openAnimated()
+            urlWindow.downloadUrl = recUrl
         }
     }
 
