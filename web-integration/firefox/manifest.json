@@ -23,13 +23,14 @@
 		"scripts": ["background.js"]
 	},
 	"permissions": [
-        "downloads",
+		"downloads",
 		"storage",
 		"nativeMessaging",
-		"cookies"
-    ],
-	"host_permissions": [
-    ],
+		"cookies",
+		"webRequest",
+		"webRequestBlocking"
+	],
+	"host_permissions": ["<all_urls>"],
 	"browser_specific_settings": {
 	  "gecko": {
 		"id": "qdm-integration@mouloud-guenane",
