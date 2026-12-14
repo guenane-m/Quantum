@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Separated native host manifest for firefox.
 - Fixed new url window appearing empty when download is requested from firefox.
 
+### Changed
+- Modified setup configuration to separate native host manifest creation between chromium and firefox.
+
 ## [v1.6.5] 13-12-2026
 
 ### Added

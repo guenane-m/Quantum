@@ -47,6 +47,10 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent
 
+[UninstallDelete]
+Type: files; Name: "{app}\{#NativeHostName}.chromium.json"
+Type: files; Name: "{app}\{#NativeHostName}.firefox.json"
+
 [Code]
 const
   NativeHostName = '{#NativeHostName}';
@@ -54,82 +58,61 @@ const
 
 // Build the manifest JSON content with the real absolute path to the host exe.
 // Backslashes are doubled because JSON requires escaping.
-function BuildManifest(const HostExePath: String): String;
+function BuildManifest(const AllowedKey, AllowedValue: String): String;
 var
-  EscapedPath: String;
+  HostExePath: String;
 begin
-  EscapedPath := HostExePath;
-  StringChangeEx(EscapedPath, '\', '\\', True);
+  HostExePath := ExpandConstant('{app}\{#NativeHostExeName}');
+  StringChangeEx(HostExePath, '\', '\\', True);
 
   Result :=
     '{' + #13#10 +
     '  "name": "' + NativeHostName + '",' + #13#10 +
     '  "description": "Quantum Native Host",' + #13#10 +
-    '  "path": "' + EscapedPath + '",' + #13#10 +
+    '  "path": "' + HostExePath + '",' + #13#10 +
     '  "type": "stdio",' + #13#10 +
-    '  "allowed_origins": [' + #13#10 +
-    '    "chrome-extension://' + ChromeExtensionId + '/"' + #13#10 +
-    '  ],' + #13#10 +
-    '  "allowed_extensions": [' + #13#10 +
-    '    "qdm-integration@mouloud-guenane"' + #13#10 +
-    '  ]' + #13#10 +
+    '  "' + AllowedKey + '": ["' + AllowedValue + '"]' + #13#10 +
     '}' + #13#10;
 end;
 
-// Writes {app}\<NativeHostName>.json and returns its path.
-function WriteNativeHostManifest(): String;
+function WriteManifest(const Suffix, AllowedKey, AllowedValue: String): String;
+begin
+  Result := ExpandConstant('{app}\') + NativeHostName + Suffix + '.json';
+  if not SaveStringToFile(Result, BuildManifest(AllowedKey, AllowedValue), False) then
+    MsgBox('Quantum: failed to write ' + Result, mbError, MB_OK);
+end;
+
+procedure RegisterNativeHost();
 var
-  ManifestPath: String;
-  HostExePath: String;
-  Content: String;
+  Chromium, Firefox: String;
 begin
-  ManifestPath := ExpandConstant('{app}\' + NativeHostName + '.json');
-  HostExePath  := ExpandConstant('{app}\{#NativeHostExeName}');
-  Content := BuildManifest(HostExePath);
+  Chromium := WriteManifest('.chromium', 'allowed_origins',
+    'chrome-extension://' + ChromeExtensionId + '/');
+  Firefox := WriteManifest('.firefox', 'allowed_extensions',
+    'qdm-integration@mouloud-guenane');
 
-  if not SaveStringToFile(ManifestPath, Content, False) then
-    MsgBox('Quantum: failed to write native messaging manifest to ' +
-           ManifestPath, mbError, MB_OK);
-
-  Result := ManifestPath;
+  RegWriteStringValue(HKLM,
+    'Software\Google\Chrome\NativeMessagingHosts\' + NativeHostName, '', Chromium);
+  RegWriteStringValue(HKLM,
+    'Software\Microsoft\Edge\NativeMessagingHosts\' + NativeHostName, '', Chromium);
+  RegWriteStringValue(HKLM,
+    'Software\Mozilla\NativeMessagingHosts\' + NativeHostName, '', Firefox);
 end;
 
-// Register the manifest with every supported browser under HKCU.
-procedure RegisterNativeHost(const ManifestPath: String);
-begin
-  RegWriteStringValue(HKCU,
-    'Software\Google\Chrome\NativeMessagingHosts\' + NativeHostName,
-    '', ManifestPath);
-
-  RegWriteStringValue(HKCU,
-    'Software\Microsoft\Edge\NativeMessagingHosts\' + NativeHostName,
-    '', ManifestPath);
-
-  RegWriteStringValue(HKCU,
-    'Software\Mozilla\NativeMessagingHosts\' + NativeHostName,
-    '', ManifestPath);
-end;
-
-// Remove the registry keys (called on uninstall).
 procedure UnregisterNativeHost();
 begin
-  RegDeleteKeyIncludingSubkeys(HKCU,
+  RegDeleteKeyIncludingSubkeys(HKLM,
     'Software\Google\Chrome\NativeMessagingHosts\' + NativeHostName);
-  RegDeleteKeyIncludingSubkeys(HKCU,
+  RegDeleteKeyIncludingSubkeys(HKLM,
     'Software\Microsoft\Edge\NativeMessagingHosts\' + NativeHostName);
-  RegDeleteKeyIncludingSubkeys(HKCU,
+  RegDeleteKeyIncludingSubkeys(HKLM,
     'Software\Mozilla\NativeMessagingHosts\' + NativeHostName);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
-var
-  ManifestPath: String;
 begin
   if CurStep = ssPostInstall then
-  begin
-    ManifestPath := WriteNativeHostManifest();
-    RegisterNativeHost(ManifestPath);
-  end;
+    RegisterNativeHost();
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
