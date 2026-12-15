@@ -786,6 +786,17 @@ QString Backend::getClipboardText()
                             ->text();
 }
 
+void Backend::setClipboardText(const QString &text)
+{
+    if (QClipboard *cb = QGuiApplication::clipboard())
+        cb->setText(text);
+}
+
+QString Backend::getDownloadUrl(const QString &ID) const
+{
+    return m_downloads[rowForId(ID)].url;
+}
+
 Backend::~Backend()
 {
     m_settingsManager->save();              // Save the settings before backend is destroyed.

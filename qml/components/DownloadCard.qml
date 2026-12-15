@@ -46,6 +46,16 @@ Rectangle {
                 cancelButtonTriggered()
             }
         }
+
+        MenuSeparator {}
+
+        MenuItem {
+            text: "Copy download address"
+
+            onTriggered: {
+                backend.setClipboardText(backend.getDownloadUrl(downloadID))
+            }
+        }
     }
 
     FontLoader {

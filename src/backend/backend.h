@@ -65,6 +65,8 @@ public:
     Q_INVOKABLE void setDefConnections(const QString &def);
     Q_INVOKABLE void setTheme(const QString &path);
     Q_INVOKABLE QString getClipboardText();
+    Q_INVOKABLE void setClipboardText(const QString &text);
+    Q_INVOKABLE QString getDownloadUrl(const QString &ID) const;
 
     DownloadCategory detectCategory(const QString &filename);
 

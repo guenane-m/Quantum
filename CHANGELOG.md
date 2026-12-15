@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Added download card context menu on right click.
 - Added pause and resume options in download card context menu.
+- Added copy download address option in download card context menu.
 
 ## [v1.6.6] 14-12-2026
 
