@@ -5,6 +5,12 @@ All notable changes to Quantum will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### [Unreleased]
+
+### Added
+- Added download card context menu on right click.
+- Added pause and resume options in download card context menu.
+
 ## [v1.6.6] 14-12-2026
 
 ### Fixed

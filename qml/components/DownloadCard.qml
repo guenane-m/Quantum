@@ -1,5 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Layouts
+import QtQuick.Controls
 import Quantum
 
 Rectangle {
@@ -27,6 +28,25 @@ Rectangle {
     border.color: Appearance.borderAccent
     border.width: 2
     radius: 5
+
+    // Download card context menu:
+    ContextMenu.menu: Menu {
+        MenuItem {
+            text: pauseButton.buttonText
+
+            onTriggered: {
+                pauseButtonTriggered()
+            }
+        }
+
+        MenuItem {
+            text: cancelButton.buttonText
+
+            onTriggered: {
+                cancelButtonTriggered()
+            }
+        }
+    }
 
     FontLoader {
         id: appFont
@@ -141,10 +161,7 @@ Rectangle {
                 buttonIcon: isCompleted ? "qrc:/qml/assets/icons/play.svg" : isPaused ? "qrc:/qml/assets/icons/play.svg" : "qrc:/qml/assets/icons/pause.svg"
 
                 onClicked: {
-                    buttonEnabled = false
-                    root.buttonClicked()
-                    root.delayTargetButton = 1
-                    delayTimer.start()
+                    pauseButtonTriggered()
                 }
             }
 
@@ -158,12 +175,23 @@ Rectangle {
                 buttonIcon: "qrc:/qml/assets/icons/close.svg"
 
                 onClicked: {
-                    buttonEnabled = false
-                    root.cancelClicked()
-                    root.delayTargetButton = 2
-                    delayTimer.start()
+                    cancelButtonTriggered()
                 }
             }
         }
+    }
+
+    function pauseButtonTriggered() {
+        pauseButton.buttonEnabled = false
+        root.buttonClicked()
+        root.delayTargetButton = 1
+        delayTimer.start()
+    }
+
+    function cancelButtonTriggered() {
+        cancelButton.buttonEnabled = false
+        root.cancelClicked()
+        root.delayTargetButton = 2
+        delayTimer.start()
     }
 }
